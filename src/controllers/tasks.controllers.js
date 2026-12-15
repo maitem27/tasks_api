@@ -7,3 +7,16 @@ const tasks = [
    export const getTasks = (req, res) => {
      res.status(200).json(tasks);
    };
+
+   export const getTaskById = (req,res) => {
+    const id = Number(req.params.id);
+    const task = tasks.find((t) => t.id === id);
+
+    if(!task){
+        return res.status(404).json({ message: 'Task not found'});
+    }
+
+    res.status(200).json(task);
+   };
+
+   
