@@ -19,4 +19,11 @@ const tasks = [
     res.status(200).json(task);
    };
 
-   
+   export const createTask = (req,res) => {
+    const { title, description } = req.body;
+    const id = tasks.length === 0 ? 1 : Math.max(...tasks.map((t) => t.id)) +1;
+    const task = { id, title, description, status: 'pending'};
+    tasks.push(task);
+
+    res.status(201).json(task);
+   };
