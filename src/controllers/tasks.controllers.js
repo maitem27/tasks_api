@@ -27,3 +27,18 @@ const tasks = [
 
     res.status(201).json(task);
    };
+
+   export const updateTask = (req, res) => {
+    const id = Number(req.params.id);
+    const task = tasks.find((t) => t.id === id);
+
+    if(!task){
+        return res.status(404).json({ message: 'Task not found'});
+    }
+    const { title, description, status} = req.body;
+    task.title = title ?? task.title;
+    task.description = description ?? task.description;
+    task.status = status ?? task.status;
+
+    res.status(200).json(task);
+   };
