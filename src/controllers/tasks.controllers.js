@@ -42,3 +42,16 @@ const tasks = [
 
     res.status(200).json(task);
    };
+
+   export const deleteTask = (req,res) => {
+    const id = Number(req.params.id);
+    const index = tasks.findIndex((t) => t.id === id);
+
+    if(index === 1){
+        return res.status(404).json({message: 'Task not found'});
+    }
+
+    tasks.splice(index, 1);
+
+    res.status(204).end();
+   };
